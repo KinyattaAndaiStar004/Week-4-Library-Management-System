@@ -1,8 +1,8 @@
-
 import { useState, useEffect } from "react";
 import api from "../services/api";
 import SearchBar from "../components/SearchBar";
 import BookGrid from "../components/BookGrid";
+import { Link } from "react-router-dom";
 
 function HomePage() {
   const [search, setSearch] = useState("");
@@ -12,7 +12,8 @@ function HomePage() {
 
   // Fetch available genres when the homepage loads
   useEffect(() => {
-    api.get("/genres")
+    api
+      .get("/genres")
       .then((response) => {
         setGenres(response.data);
       })
@@ -23,6 +24,10 @@ function HomePage() {
 
   return (
     <div>
+      <nav className="reading-list-nav">
+        <Link to="/reading-list">My Reading List</Link>
+      </nav>
+      
       <h2>Available Books</h2>
 
       {/* Search component */}
@@ -65,11 +70,7 @@ function HomePage() {
       </div>
 
       {/* Display filtered and sorted books */}
-      <BookGrid
-        search={search}
-        genreId={selectedGenre}
-        sortOrder={sortOrder}
-      />
+      <BookGrid search={search} genreId={selectedGenre} sortOrder={sortOrder} />
     </div>
   );
 }

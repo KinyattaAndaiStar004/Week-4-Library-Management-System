@@ -1,10 +1,21 @@
 
 import { Link } from "react-router-dom";
+import { useReadingList } from "../hooks/useReadingList";
 
 function BookCard({ book }) {
+  const { readingList, addBook } = useReadingList();
+
+  const isInReadingList = readingList.some(
+    (item) => item.id === book.id
+  );
+
+  const handleAddToReadingList = () => {
+    addBook(book);
+  };
+
   return (
-    <Link to={`/books/${book.id}`} className="book-card-link">
-      <div className="book-card">
+    <div className="book-card">
+      <Link to={`/books/${book.id}`} className="book-card-link">
         <h3>{book.title}</h3>
 
         <p>
@@ -24,8 +35,16 @@ function BookCard({ book }) {
         </p>
 
         <span className="view-details">View Book Details →</span>
-      </div>
-    </Link>
+      </Link>
+
+      <button
+        type="button"
+        onClick={handleAddToReadingList}
+        disabled={isInReadingList}
+      >
+        {isInReadingList ? "Already in Reading List" : "Add to Reading List"}
+      </button>
+    </div>
   );
 }
 
